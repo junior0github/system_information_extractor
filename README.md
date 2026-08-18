@@ -1,174 +1,110 @@
-📡 System Info & Geolocation Extractor (Interactive TUI)
+# System Info & Geolocation Extractor (Interactive TUI)
 
-An interactive Terminal User Interface (TUI) tool for performing basic system fingerprinting, DNS resolution, and IP geolocation enrichment.
-Built in Python to demonstrate host footprinting, OSINT enrichment, and recon workflows commonly seen in cybersecurity operations.
+An interactive Terminal User Interface (TUI) written in Python for basic system fingerprinting, DNS resolution, and IP geolocation enrichment. The tool is intended for learning, defensive security, and reconnaissance workflows (OSINT). Only use it on systems and targets you own or have explicit permission to analyze.
 
-⚠️ This project is intended for educational and defensive security purposes only.
-Only run against systems and targets you own or have explicit permission to analyze.
+## What it does
 
-🚀 Features
+- Collect local system information (OS, architecture, hostname, MAC, hardware UUID where available).
+- Discover the public IP and basic geolocation/ISP data for the local host.
+- Resolve DNS names to A records and pivot from domain → IP.
+- Enrich an IP address with public geolocation and ISP information.
+- Present results in an interactive, menu-driven TUI with readable tables and status indicators.
+- Export options: save results as JSON, send results over the network using netcat, or discard.
 
-🖥️ Local System Fingerprinting
+## Features
 
-OS, architecture, hostname
+- Local system fingerprinting
+- Public IP detection and geolocation (ISP, region, country, timezone)
+- DNS resolution (A records) and IP enrichment
+- Interactive menu-driven TUI (no GUI)
+- Flexible output handling (JSON save, netcat send, or discard)
 
-Hardware UUID & MAC address
+## Requirements
 
-🌍 Public IP & Geolocation Intelligence
+- Python 3.9 or newer
+- Platform: Linux, macOS, or Windows (Linux recommended)
 
-ISP, region, country, timezone
+Python dependencies (listed in requirements.txt):
+- requests
+- getmac
+- rich
 
-📡 Remote Target Support
+## Installation
 
-Scan a remote IP address
+1. Clone the repository:
 
-Scan a DNS name (e.g. example.com)
+   git clone https://github.com/junior0github/system_information_extractor.git
+   cd system_information_extractor
 
-🔍 DNS Resolution
+2. Create and activate a virtual environment (recommended):
 
-Resolve domains to A records
+   python -m venv venv
+   # Linux / macOS
+   source venv/bin/activate
+   # Windows (PowerShell)
+   .\venv\Scripts\Activate.ps1
 
-Pivot from domain → IP intel
+3. Install dependencies:
 
-🧭 Interactive TUI
+   pip install -r requirements.txt
 
-Menu-driven workflow
+## Usage
 
-Rich tables and status indicators
+Run the TUI:
 
-📤 Flexible Output Handling
+   python3 system_info_tui.py
 
-Save results locally as JSON
+You will see a menu similar to:
 
-Send results to a remote system via netcat
+   [1] Scan local system
+   [2] Scan remote IP
+   [3] Scan DNS / Domain
+   [4] Exit
 
-Discard results (no artifacts)
+Examples:
 
-🧠 Why This Project Matters
+- Scan local system
+  - Select option 1 to collect local OS, hostname, MAC, and public IP geolocation.
 
-This tool mirrors early-stage reconnaissance and triage techniques used in:
+- Scan DNS / Domain
+  - Select option 3 and enter a domain (for example: example.com).
+  - The tool will resolve the domain to its A record(s), display DNS results, and offer to enrich one selected IP with geolocation and ISP data.
 
-SOC investigations
+- Scan remote IP
+  - Select option 2 and enter an IPv4 address to enrich it with public geolocation/ISP information.
 
-Incident response
+## Output handling
 
-Malware analysis & sandboxing
+After each scan you'll be asked how to handle the results:
 
-Threat intelligence enrichment
+1. Save results locally (JSON)
+2. Send results to a remote host (netcat)
+3. Discard (do not save or transmit)
 
-Red / Blue team labs
+Netcat example (receiving machine):
 
-It demonstrates:
+   nc -lvnp 4444 > received.json
 
-Understanding of what information systems leak by default
+From the tool, provide the receiving host IP and port (for example: 192.168.1.10:4444).
 
-Awareness of local vs remote data collection constraints
+## Security & Ethics
 
-Practical Linux + Python tooling skills
+- This tool is for educational and defensive use only. Do not run it against systems you do not own or do not have explicit permission to test.
+- No data is saved automatically — saving is always a manual choice in the TUI.
+- The tool performs only DNS resolution and public IP enrichment; it does not run intrusive network scans or persistence mechanisms.
 
-Safe, operator-style handling of collected data
+## Development & Roadmap
 
-📂 Project Structure
-system-info-extractor/
-├── system_info_tui.py
-├── requirements.txt
-└── README.md
+Planned improvements:
+- Select multiple IPs for enrichment from DNS results
+- ASN / WHOIS enrichment
+- VPN / TOR detection
+- Historical scan comparison and logging
+- argparse support for non-interactive automation
+- Packaging as a standalone CLI tool
 
-🧰 Requirements
+Contributions and suggestions are welcome — open an issue or a pull request.
 
-Python 3.9+
+## License
 
-Linux, macOS, or Windows (Linux preferred)
-
-Python Libraries
-
-requests
-
-getmac
-
-rich
-
-🐧 Installation (Arch Linux – Recommended)
-
-Arch users should avoid sudo pip and use a virtual environment.
-
-sudo pacman -S python python-pip
-
-python -m venv venv
-source venv/bin/activate
-
-pip install -r requirements.txt
-
-▶️ Usage
-
-Run the tool:
-
-python3 system_info_tui.py
-
-
-You will be presented with an interactive menu:
-
-[1] Scan local system
-[2] Scan remote IP
-[3] Scan DNS / Domain
-[4] Exit
-
-Example: DNS Target
-Enter domain: example.com
-
-
-The tool will:
-
-Resolve the domain to IP(s)
-
-Display DNS results
-
-Enrich one IP with geolocation & ISP data
-
-📤 Output Options
-
-After each scan, choose how to handle the data:
-
-[1] Save results locally (JSON)
-[2] Send results to remote host (netcat)
-[3] Discard
-
-Netcat Example
-
-On the receiving machine:
-
-nc -lvnp 4444 > received.json
-
-
-From the tool:
-
-Remote host IP: 192.168.1.10
-Remote port: 4444
-
-🔐 Security & Ethics
-
-No data is saved automatically
-
-No persistence or background execution
-
-No scanning beyond DNS resolution & public IP enrichment
-
-Designed for learning and defensive analysis
-
-Use responsibly.
-
-🧪 Future Enhancements
-
-Multiple IP selection for DNS targets
-
-ASN / WHOIS enrichment
-
-VPN / TOR detection
-
-Historical scan comparison
-
-argparse support for automation
-
-Packaging as a standalone CLI tool
-
-Logging + timeline mode
+Add your preferred license (e.g., MIT) or a short note about usage rights.
