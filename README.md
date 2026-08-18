@@ -107,4 +107,8 @@ Contributions and suggestions are welcome — open an issue or a pull request.
 
 ## License
 
-Add your preferred license (e.g., MIT) or a short note about usage rights.
+This project is licensed under the MIT License. See the LICENSE file in the repository root for the full text.
+
+Copyright (c) 2026 junior0github
+
+You are free to use, modify, and distribute this project for learning and ethical purposes. Please do not use it for unauthorized or malicious activities — only run scans and collection against systems you own or have explicit permission to test.
